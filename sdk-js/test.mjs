@@ -54,7 +54,7 @@ check("vault round-trip 40/40", rtOk === 40, `${rtOk}/${rtChecked}`);
 // SSE: every 2-chunk split of a masked reply restores exactly.
 {
   const v = new ClientVault({ customPatterns: custom });
-  const reply = "Hello john@acme.com, your key sk-abcdefghijklmnopqrstuvwxyz0123456789ABCD is ready. Contact jane@acme.com or call 192.168.1.10.";
+  const reply = "Hello john@acme.com, your key sk-FAKE_TEST_KEY_0000000000000000 is ready. Contact jane@acme.com or call 192.168.1.10.";
   const masked = v.mask(reply).masked;
   let tested = 0, bad = 0;
   for (let split = 0; split <= masked.length; split++) {
@@ -80,7 +80,7 @@ check("preMaskedHeaders", preMaskedHeaders()["X-Pre-Masked"] === "true");
   const rt = v.restore(r.masked);
   check("literal round-trip restores original text", rt.restored === "The literal text [EMAIL_1] appears here, and also john@acme.com.", rt.restored);
   const v2 = new ClientVault();
-  const key = "sk-abcdefghijklmnopqrstuvwxyz0123456789ABCD";
+  const key = "sk-FAKE_TEST_KEY_0000000000000000";
   const r2 = v2.mask(`The literal [API_KEY_1] is not a key; the real key is ${key}.`);
   check("literal [API_KEY_1] escaped, real key aliased", r2.masked.includes("\uE0000\uE001") && r2.entities.length === 1 && r2.entities[0].alias === "[API_KEY_1]", r2.masked);
   const rt2 = v2.restore(r2.masked);

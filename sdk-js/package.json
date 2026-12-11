@@ -13,6 +13,11 @@
     "README.md"
   ],
   "license": "Apache-2.0",
+  "homepage": "https://github.com/fhria5/latticegate-qshield",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fhria5/latticegate-qshield.git"
+  },
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "name": "@latticegate/sdk-js",

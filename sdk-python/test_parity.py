@@ -69,7 +69,7 @@ class VaultDatasetTest(unittest.TestCase):
         v = ClientVault(custom_patterns=CUSTOM)
         reply = (
             "Hello john@acme.com, your key "
-            "sk-abcdefghijklmnopqrstuvwxyz0123456789ABCD is ready. "
+            "sk-FAKE_TEST_KEY_0000000000000000 is ready. "
             "Contact jane@acme.com or call 192.168.1.10."
         )
         masked = v.mask(reply).masked
@@ -93,7 +93,7 @@ class VaultDatasetTest(unittest.TestCase):
             restored, "The literal text [EMAIL_1] appears here, and also john@acme.com."
         )
         # Multi-word type: literal [API_KEY_1] must be escaped too (Fase 4 fix).
-        key = "sk-abcdefghijklmnopqrstuvwxyz0123456789ABCD"
+        key = "sk-FAKE_TEST_KEY_0000000000000000"
         v2 = ClientVault()
         r2 = v2.mask(f"The literal [API_KEY_1] is not a key; the real key is {key}.")
         self.assertIn("\ue0000\ue001", r2.masked)

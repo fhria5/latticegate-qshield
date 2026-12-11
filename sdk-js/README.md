@@ -2,8 +2,8 @@
 
 Deterministic PII aliasing that runs **locally**, before a request leaves
 your infrastructure — so the LatticeGate edge gateway never sees
-plaintext secrets. Zero dependencies. Minified ESM bundle **3,220 bytes**
-(3,666 bytes CJS; 1,437 bytes gzipped ESM), under the 5 KB blueprint
+plaintext secrets. Zero dependencies. Minified ESM bundle **3,221 bytes**
+(3,667 bytes CJS; 1,437 bytes gzipped ESM), under the 5 KB blueprint
 target.
 
 Parity: the masking algorithm is byte-for-byte the same as the hosted
