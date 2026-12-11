@@ -1,0 +1,30 @@
+[package]
+name = "pqc-signer"
+version = "0.1.0"
+edition = "2021"
+description = "NIST ML-DSA-65 (FIPS 204) receipt signer for LatticeGate — Phase 0 validation build"
+license = "Apache-2.0"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# default-features=false: no getrandom/rand_core. Signing is deterministic
+# (ExpandedSigningKey Signer impl), keygen is from a 32-byte seed supplied
+# by the host — so the .wasm has no JS crypto imports and runs anywhere.
+ml-dsa = { version = "0.1", default-features = false, features = ["alloc"] }
+sha3 = { version = "0.10", default-features = false }
+linked_list_allocator = "0.10"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+
+[dependencies.serde_json]
+version = "1"
+optional = false
+

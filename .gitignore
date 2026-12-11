@@ -1,0 +1,18 @@
+# LatticeGate / QShield — open-core release .gitignore
+node_modules/
+pqc-signer/target/
+*.log
+.DS_Store
+# Local-only: never commit secrets, keys, or tunnel state.
+.env
+*.pem
+*.key
+# WASM binaries are build artifacts, not stored in git — build them with
+# cargo (see README Quickstart). This keeps the repo snapshot text-only.
+*.wasm
+# Python build artifacts.
+__pycache__/
+*.pyc
+sdk-python/dist/
+sdk-python/build/
+*.egg-info/

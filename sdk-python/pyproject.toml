@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "latticegate-sdk"
+version = "0.4.0"
+description = "LatticeGate Zero-Knowledge Client SDK — deterministic PII aliasing in Python, standard library only."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.9"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/fhria5/latticegate-qshield"
+Repository = "https://github.com/fhria5/latticegate-qshield"
+
+[tool.setuptools.packages.find]
+where = ["src"]
